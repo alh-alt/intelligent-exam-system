@@ -1,0 +1,31 @@
+# 生产环境配置
+logging:
+  level:
+    com.exam: info
+
+# 生产环境禁用 SQL 日志和 API 文档
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+knife4j:
+  enable: false
+
+# Actuator 严格权限
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+spring:
+  redis:
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 16
+        max-idle: 8
+        min-idle: 4

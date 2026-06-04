@@ -1,0 +1,24 @@
+# 开发环境配置
+spring:
+  # 开发环境禁用 Redis 自动配置（使用内存缓存兜底）
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  redis:
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 4
+        min-idle: 2
+
+logging:
+  level:
+    com.exam: debug
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 需要 API 文档时建议接入 SpringDoc OpenAPI
